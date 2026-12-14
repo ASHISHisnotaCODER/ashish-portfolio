@@ -1,0 +1,60 @@
+.preview {
+  --wash: #415f26;
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: clamp(208px, 17vw, 285px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 58%, var(--wash), #101715 78%);
+  border-bottom: 1px solid #ffffff12;
+}
+.preview[data-model="room"] {
+  --wash: #205549;
+}
+.preview[data-model="vault"] {
+  --wash: #694822;
+}
+.preview[data-model="study"] {
+  --wash: #4e426e;
+}
+.preview[data-model="robot"] {
+  --wash: #195767;
+}
+.preview img,
+.preview canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 13px 8px #0006);
+  pointer-events: none;
+}
+.preview:has(canvas) img {
+  visibility: hidden;
+}
+.preview span,
+.preview svg {
+  position: absolute;
+  top: 16px;
+  z-index: 1;
+}
+.preview span {
+  left: 17px;
+}
+.preview svg {
+  right: 17px;
+  color: #ffffffad;
+}
+.preview:hover svg,
+.preview:focus-visible svg {
+  color: var(--color-lime);
+}
+.preview:focus-visible {
+  outline-offset: -4px;
+}
+@media (max-width: 767px) {
+  .preview {
+    height: clamp(205px, 60vw, 290px);
+  }
+}

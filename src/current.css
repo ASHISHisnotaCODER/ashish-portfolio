@@ -1,0 +1,35 @@
+.current {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    90deg,
+    black,
+    #0007 22%,
+    #0005 50%,
+    #0007 78%,
+    black
+  );
+}
+main > .block-section {
+  position: relative;
+  z-index: 1;
+}
+.mast #all-sections .motion-key {
+  justify-content: flex-start;
+  min-height: 44px;
+  border-radius: 8px;
+  padding-inline: 16px;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--color-lime);
+  margin-top: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mast #all-sections .motion-key {
+    display: none;
+  }
+}

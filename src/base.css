@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@font-face {
+  font-family: "Space Grotesk Variable";
+  src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Variable";
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@theme {
+  --color-lime: #c6ff3d;
+  --color-ink: #07090a;
+  --color-line: #282e2a;
+  --font-sans: "Inter Variable", sans-serif;
+  --font-display: "Space Grotesk Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+html {
+  background: var(--color-ink);
+  color: #f4f5f2;
+  scroll-behavior: smooth;
+  scroll-padding-top: 74px;
+}
+::selection {
+  background: var(--color-lime);
+  color: black;
+}
+:focus-visible {
+  outline: 3px solid var(--color-lime);
+  outline-offset: 5px;
+}
+.wrap {
+  width: min(88%, 1360px);
+  margin: auto;
+}
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+}
+h2 {
+  font-size: clamp(42px, 5vw, 80px);
+  margin: 16px 0 32px;
+}
+h3 {
+  font-size: clamp(24px, 2vw, 34px);
+  letter-spacing: -0.04em;
+}
+p {
+  line-height: 1.72;
+  color: #bbc0bf;
+  max-width: 60ch;
+}
+.label {
+  font: 500 12px/1.6 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-lime);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #535653;
+  border-radius: 10rem;
+  padding: 14px 21px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.22s;
+  background: #0d100fde;
+  white-space: nowrap;
+}
+.btn svg {
+  width: 17px;
+  height: 17px;
+}
+.btn:hover {
+  border-color: var(--color-lime);
+  color: var(--color-lime);
+}
+.primary,
+.btn.primary:hover {
+  background: var(--color-lime);
+  color: #090c04;
+  border-color: transparent;
+}
+.primary:hover {
+  box-shadow: 0 0 25px #c6ff3d33;
+}
+button,
+summary {
+  cursor: pointer;
+}
+a:hover {
+  color: var(--color-lime);
+}
+.block-section {
+  padding-block: clamp(70px, 9vw, 140px);
+  border-top: 1px solid var(--color-line);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  /* Static SVG transforms position the artwork even when motion is disabled. */
+  *:not(svg [transform]),
+  *::before,
+  *::after {
+    transform: none !important;
+  }
+}

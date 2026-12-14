@@ -1,0 +1,235 @@
+/* Shared interaction feedback. Keep existing layout and 3D transforms intact. */
+:root {
+  --ease-lift: cubic-bezier(0.22, 1, 0.36, 1);
+  --lime-halo: 0 0 18px #c6ff3d36;
+  --lime-edge: #c6ff3d96;
+}
+:where(a, button, summary):focus-visible {
+  outline-offset: 4px;
+}
+:is(
+    .mast a,
+    .mast-bar button,
+    .cover a,
+    .project-links a,
+    .preview,
+    summary,
+    .hub,
+    .switcher button,
+    .focus-board button,
+    .footer-end a,
+    .footer-fact a,
+    .focus-copy a,
+    #station-detail a,
+    .send-row button
+  )
+  svg,
+.brand span,
+.mast .menu-lines {
+  transition:
+    transform 320ms var(--ease-lift),
+    filter 240ms ease,
+    color 200ms ease,
+    rotate 260ms ease;
+}
+/* The menu lines already animate their scale and opacity during collapse. */
+.mast .menu-lines {
+  transition:
+    transform 240ms 100ms ease-out,
+    opacity 180ms,
+    filter 240ms;
+}
+.cover a {
+  transition:
+    transform 340ms var(--ease-lift),
+    box-shadow 240ms,
+    background-color 240ms,
+    text-shadow 240ms;
+}
+.category-filter button,
+.signal button,
+.focus-board [role="tab"],
+.project-links a,
+.switcher button,
+.station span,
+.hub,
+.project-grid article,
+.project-grid summary,
+button.preview {
+  transition:
+    transform 300ms var(--ease-lift),
+    box-shadow 260ms,
+    border-color 240ms,
+    color 200ms,
+    background-color 220ms;
+}
+.project-grid summary {
+  border-radius: 14px;
+}
+#station-detail a,
+.focus-copy a,
+.direct-email,
+.footer-end a,
+.footer-fact a {
+  transition:
+    color 200ms,
+    text-shadow 240ms;
+}
+#contact .copy-note {
+  transition:
+    color 200ms,
+    text-shadow 240ms,
+    transform 240ms;
+}
+#contact .draft {
+  transition:
+    transform 320ms var(--ease-lift),
+    box-shadow 260ms;
+}
+@media (hover: hover) {
+  .mast a:hover svg,
+  .mast button:hover :is(svg, .menu-lines),
+  .focus-board [role="tab"]:hover svg,
+  .switcher button:hover svg,
+  .project-grid summary:hover svg,
+  button.preview:hover svg {
+    color: var(--color-lime);
+    filter: drop-shadow(0 0 5px #c6ff3d99);
+  }
+  .mast a:hover svg,
+  .focus-board [role="tab"]:hover svg {
+    transform: translateY(-1px) scale(1.1);
+  }
+  .brand:hover span {
+    filter: drop-shadow(0 0 4px #c6ff3d6b);
+    transform: scale(1.04);
+  }
+  .cover-actions a:hover,
+  .cover .fact:hover,
+  .cover-tags a:hover {
+    box-shadow:
+      0 9px 20px #38440040,
+      0 0 17px #fffca9cc,
+      inset 0 0 0 1px #ffffff85;
+  }
+  .cover-links a:hover,
+  .cover .down:hover {
+    text-shadow: 0 0 10px white;
+  }
+  .cover .down:hover svg,
+  .cover-actions a[download]:hover svg {
+    transform: translateY(4px);
+    filter: drop-shadow(0 0 4px #ebff86);
+  }
+  .cover-actions a:first-child:hover svg,
+  .cover .fact:hover svg:nth-child(2),
+  .focus-copy a:hover svg,
+  #station-detail a:hover svg,
+  .project-links a:hover svg,
+  .footer-fact a:hover svg,
+  #contact .draft:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .hub:hover {
+    transform: scale(1.07);
+    box-shadow:
+      inset 0 -4px 8px #70ae2455,
+      0 0 14px #c6ff3dbb,
+      0 0 32px #c6ff3d70;
+  }
+  .hub:hover svg {
+    transform: rotate(9deg);
+  }
+  .station:hover span,
+  .switcher button:hover,
+  .category-filter button:hover,
+  .focus-board [role="tab"]:hover,
+  .signal button:hover,
+  .project-links a:hover {
+    transform: translateY(-2px);
+    border-color: var(--lime-edge);
+    box-shadow:
+      var(--lift),
+      var(--lime-halo),
+      inset 0 0 0 1px #c6ff3d55;
+  }
+  .station[aria-pressed="true"]:hover span,
+  .category-filter button[aria-pressed="true"]:hover,
+  .project-links a:first-child:hover,
+  #contact .draft:hover {
+    box-shadow:
+      inset 0 2px 3px #ffffff87,
+      0 4px 10px #07100270,
+      0 0 23px #c6ff3d59;
+  }
+  .project-grid article:hover {
+    border-color: var(--lime-edge);
+    box-shadow:
+      var(--raised),
+      0 0 24px #c6ff3d20;
+  }
+  .project-grid summary:hover,
+  .formation button.preview:hover,
+  .project-grid button.preview:hover {
+    box-shadow:
+      var(--inset),
+      inset 0 0 0 1px #c6ff3d70,
+      inset 0 0 22px #c6ff3d12;
+  }
+  button.preview:hover svg {
+    transform: scale(1.08) rotate(-9deg);
+  }
+  .message-form
+    :is(input, .message-box):hover:not(:focus-within):not(:user-invalid):not(
+      :has(:user-invalid)
+    ) {
+    border-color: #c6ff3d66;
+    box-shadow:
+      var(--inset),
+      0 0 12px #c6ff3d14;
+  }
+  #station-detail a:hover,
+  .focus-copy a:hover,
+  .direct-email:hover,
+  .footer-end a:hover,
+  .footer-fact a:hover,
+  #contact .copy-note:hover {
+    color: var(--color-lime);
+    text-shadow: 0 0 12px #c6ff3d66;
+  }
+}
+:is(.category-filter, .project-links, .focus-board, .switcher, .cover-actions)
+  :is(button, a):active {
+  transform: scale(0.97);
+}
+:is(
+  .category-filter button,
+  .switcher button,
+  .focus-board button,
+  .project-links a,
+  .footer-key,
+  .skyline button
+):focus-visible {
+  box-shadow: var(--lift), var(--lime-halo);
+}
+.mast :focus-visible svg {
+  color: var(--color-lime);
+  filter: drop-shadow(0 0 4px #c6ff3d80);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .focus-board [role="tabpanel"]:not([hidden]) .focus-copy,
+  .project-grid details[open] > div,
+  .mast #all-sections:not([hidden]) {
+    animation: appear-softly 260ms var(--ease-lift);
+  }
+  @keyframes appear-softly {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

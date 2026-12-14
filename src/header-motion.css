@@ -1,0 +1,199 @@
+/* Keep the hero readable from the first frame. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cover-enter {
+    from {
+      opacity: 0.68;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .cover h1 > *,
+  .cover-actions,
+  .cover .fact {
+    animation: cover-enter 540ms var(--ease-lift) backwards;
+  }
+  .cover h1 em:nth-of-type(1) {
+    animation-delay: 45ms;
+  }
+  .cover h1 em:nth-of-type(2) {
+    animation-delay: 90ms;
+  }
+  .cover h1 em:nth-of-type(3) {
+    animation-delay: 135ms;
+  }
+  .cover-actions {
+    animation-delay: 180ms;
+  }
+  .cover .tile-black {
+    animation-delay: 80ms;
+  }
+  .cover .tile-white {
+    animation-delay: 150ms;
+  }
+  .cover .facets {
+    transform: translate3d(
+      calc(var(--dx, 0) * -32px),
+      calc(var(--dy, 0) * -18px),
+      0
+    );
+    transition: transform 0.68s var(--ease-lift);
+  }
+  .cover .cover-photo {
+    transform: translate3d(
+      calc(var(--dx, 0) * 20px),
+      calc(var(--dy, 0) * 9px),
+      0
+    );
+    transition: transform 0.48s var(--ease-lift);
+  }
+  .mast .shortcuts {
+    position: relative;
+  }
+  .mast .shortcuts::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--hover-width, 0px);
+    transform: translateX(var(--hover-x, 0px));
+    background: linear-gradient(160deg, #c6ff3d20, #ffffff08);
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px #c6ff3d38;
+    opacity: 0;
+    transition:
+      opacity 0.18s,
+      transform 0.34s var(--ease-lift),
+      width 0.34s var(--ease-lift);
+  }
+  .mast .brand,
+  .cover .fact,
+  .cover-actions a {
+    overflow: hidden;
+  }
+  .mast .brand::after,
+  .cover .fact::after,
+  .cover-actions a::after {
+    content: "";
+    position: absolute;
+    inset: -30% -50%;
+    pointer-events: none;
+    background: linear-gradient(
+      112deg,
+      transparent 42%,
+      #ffffff36 50%,
+      transparent 58%
+    );
+    transform: translateX(-65%);
+    opacity: 0;
+  }
+  .cover-actions a {
+    position: relative;
+  }
+  @keyframes light-pass {
+    0% {
+      transform: translateX(-65%);
+      opacity: 0;
+    }
+    22%,
+    76% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(65%);
+      opacity: 0;
+    }
+  }
+  .cover-links a:not([aria-label]) {
+    position: relative;
+  }
+  .cover-links a:not([aria-label])::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.32s var(--ease-lift);
+  }
+  @media (hover: hover) {
+    .mast[data-compact="false"] .shortcuts:has(a:hover)::before {
+      opacity: 1;
+    }
+    .mast .shortcuts a:hover {
+      background-color: transparent;
+    }
+    .mast .brand:hover::after,
+    .cover-frame[data-paused="false"]
+      :is(.fact, .cover-actions a):hover::after {
+      animation: light-pass 0.68s ease-out;
+    }
+    .cover-frame[data-paused="false"] .cover .fact:hover {
+      transform: perspective(650px) translateY(-5px) rotateX(var(--pitch, 0deg))
+        rotateY(var(--yaw, 0deg)) scale(1.035);
+      box-shadow:
+        0 14px 24px #26330045,
+        0 0 18px #fcffb2aa,
+        inset 0 0 0 1px #fff9;
+      transition-duration: 180ms;
+      z-index: 2;
+    }
+    .cover .fact:hover svg:first-child {
+      transform: scale(1.14) rotate(-8deg);
+    }
+    .cover .cover-links a:hover {
+      text-decoration: none;
+    }
+    .cover-links a:hover::after {
+      transform: scaleX(1);
+    }
+    .cover .cover-links a:hover svg {
+      transform: rotate(-9deg) scale(1.14);
+    }
+    .cover .down:hover svg {
+      animation: scroll-cue 0.85s ease-in-out 2;
+    }
+    @keyframes scroll-cue {
+      50% {
+        transform: translateY(7px);
+      }
+    }
+  }
+}
+.cover .cover-actions a:first-child,
+.cover .cover-tags a {
+  transition:
+    color 0.22s,
+    background-color 0.22s,
+    transform 0.32s var(--ease-lift),
+    box-shadow 0.24s;
+}
+@media (hover: hover) {
+  .cover .cover-actions a:first-child:hover,
+  .cover .cover-tags a:hover {
+    background-color: #101507;
+    color: #e3ff52;
+    box-shadow:
+      0 8px 18px #32400048,
+      0 0 16px #ffffff80;
+  }
+  .cover .cover-actions a[download]:hover {
+    background-color: #273200;
+    color: #fff;
+  }
+}
+.cover .fact:active,
+.cover .cover-tags a:active,
+.cover .cover-actions a:active {
+  scale: 0.97;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover a:active {
+    scale: none;
+  }
+}

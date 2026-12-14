@@ -1,0 +1,200 @@
+#focus h2 {
+  font-size: clamp(37px, 4.5vw, 72px);
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+#focus > p {
+  max-width: 76ch;
+}
+.focus-board {
+  margin-top: 30px;
+  border: var(--edge);
+  border-radius: 24px;
+  background: var(--frost);
+  box-shadow: var(--raised);
+  padding: 10px;
+}
+.focus-board [role="tablist"] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px;
+  background: #0b151d99;
+  box-shadow: var(--inset);
+  border-radius: 17px;
+}
+.focus-board button,
+.focus-copy a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  font-weight: 600;
+  font-size: clamp(14px, 1.2vw, 18px);
+  cursor: pointer;
+}
+.focus-board [role="tab"] {
+  padding: 12px 6px;
+  color: #cbd5dd;
+  border-radius: 12px;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  text-wrap: balance;
+  line-height: 1.25;
+}
+.focus-board [role="tab"]:hover {
+  background: #ffffff0c;
+  color: white;
+}
+.focus-board [role="tab"][aria-selected="true"] {
+  background: var(--key);
+  box-shadow: var(--lift);
+  color: var(--color-lime);
+}
+.focus-board [role="tabpanel"]:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1.23fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 80px);
+  padding: clamp(18px, 2.5vw, 44px);
+}
+.focus-copy h3 {
+  font-size: clamp(25px, 2.4vw, 38px);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.focus-copy p {
+  margin-top: 13px;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.55;
+}
+.focus-copy a {
+  width: fit-content;
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--color-lime);
+}
+.focus-copy a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.signal {
+  min-width: 0;
+  padding: clamp(16px, 1.8vw, 28px);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at top right, #29454670, transparent 76%), #101b24;
+  box-shadow: var(--inset);
+  color: var(--color-lime);
+}
+.signal .label {
+  font-size: 11px;
+  color: #bacfd9;
+}
+.signal strong {
+  display: block;
+  font: 700 23px/1.2 var(--font-display);
+  letter-spacing: -0.035em;
+  color: white;
+  margin-top: 5px;
+}
+.signal svg {
+  width: 100%;
+  margin-top: 10px;
+}
+.hours {
+  display: flex;
+  justify-content: space-between;
+  color: #c1d2dd;
+  font: 12px var(--font-mono);
+}
+.signal button {
+  margin-top: 15px;
+  padding: 8px 14px;
+  width: 100%;
+  justify-content: space-between;
+  font-size: 14px;
+  background: var(--key);
+  box-shadow: var(--lift);
+  color: #f4f7fa;
+  border-radius: 11px;
+}
+.signal button span {
+  width: 41px;
+  height: 23px;
+  flex: none;
+  border-radius: 18px;
+  background: #101b24;
+  box-shadow: var(--inset);
+  padding: 3px;
+}
+.signal button span:after {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #dae5ee;
+  transition: transform 0.25s;
+}
+.signal [aria-checked="true"] span:after {
+  transform: translateX(18px);
+  background: var(--color-lime);
+  box-shadow: 0 0 10px #c6ff3d80;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal-line {
+    stroke-dasharray: 1;
+    animation: trace-in 0.55s ease-out;
+  }
+  @keyframes trace-in {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+@media (max-width: 850px) {
+  #focus h2 {
+    font-size: clamp(29px, 8vw, 37px);
+    margin-bottom: 12px;
+  }
+  #focus > p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .focus-board {
+    margin-top: 20px;
+  }
+  .focus-board [role="tabpanel"]:not([hidden]) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 8px 8px;
+  }
+  .focus-board [role="tab"] {
+    flex-direction: column;
+    font-size: clamp(11px, 2.9vw, 14px);
+    padding: 10px 2px;
+    justify-content: start;
+    gap: 6px;
+  }
+  .focus-board [role="tablist"] {
+    gap: 3px;
+    padding: 4px;
+  }
+  .focus-board {
+    padding: 6px;
+  }
+  .signal svg {
+    max-height: 156px;
+  }
+  .signal svg,
+  .hours {
+    max-width: 448px;
+    margin-inline: auto;
+  }
+}

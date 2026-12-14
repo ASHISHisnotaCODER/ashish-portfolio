@@ -1,0 +1,40 @@
+.circuit {
+  position: absolute;
+  inset: 0;
+  perspective: 850px;
+  overflow: hidden;
+  mask-image: linear-gradient(black 50%, transparent 96%);
+  pointer-events: none;
+}
+.circuit div {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(53deg - var(--scroll, 0) * 40deg))
+    rotateY(calc(var(--dx, 0) * 8deg))
+    translateZ(calc(var(--scroll, 0) * 145px));
+  transition: transform 0.25s ease-out;
+  color: #bdff4160;
+}
+.circuit svg {
+  width: 37%;
+  transform: translateZ(28px);
+}
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .circuit {
+    display: none;
+  }
+}
+@media (min-width: 761px) {
+  .hero .terrain {
+    height: 30%;
+  }
+}
+@media (min-width: 1024px) {
+  .role {
+    margin-top: 8%;
+  }
+}

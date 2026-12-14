@@ -1,0 +1,209 @@
+#contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #293f4466, transparent 70%);
+  padding: clamp(48px, 5vw, 78px) 0 38px;
+}
+.contact-shell {
+  width: min(88%, 870px);
+  margin: auto;
+}
+#contact h2 {
+  font-size: clamp(42px, 5vw, 72px);
+  text-align: center;
+  margin: 0 0 clamp(28px, 3vw, 44px);
+}
+#contact h2 span {
+  color: var(--color-lime);
+  text-shadow: 0 0 24px #c6ff3d30;
+}
+.message-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: clamp(20px, 2.55vw, 40px);
+  border: 1px solid #d8f1ff26;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #30404ce8, #1b2934f5 62%, #223239ef);
+  box-shadow: var(--raised);
+  backdrop-filter: blur(14px);
+  color-scheme: dark;
+}
+.message-form label {
+  position: relative;
+  display: block;
+}
+.message-form :is(input, .message-box) {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: var(--inset);
+  border: 1px solid #b6d8e21a;
+  background: #101c26cc;
+  outline: none;
+  color: #fff;
+  padding: 24px 17px 7px;
+  font-size: 16px;
+  line-height: 1.5;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.message-form input {
+  height: 62px;
+}
+.message-form .message-box {
+  padding: 27px 0;
+}
+.message-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 99px;
+  resize: vertical;
+  padding: 0 17px;
+  outline: none;
+}
+.message-form label > span {
+  position: absolute;
+  top: 19px;
+  left: 18px;
+  color: #bdcbd6;
+  font-size: 16px;
+  pointer-events: none;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+  transform-origin: left top;
+}
+.message-form :is(input, textarea):is(:focus, :not(:placeholder-shown)) + span {
+  transform: translateY(-12px) scale(0.77);
+}
+.message-form input:focus,
+.message-form .message-box:focus-within {
+  border-color: var(--color-lime);
+  box-shadow:
+    var(--inset),
+    0 0 0 3px #c6ff3d18;
+}
+.message-form label:focus-within > span,
+.direct-email:hover,
+.copy-note:hover {
+  color: var(--color-lime);
+}
+.message-form input:user-invalid,
+.message-box:has(:user-invalid) {
+  border-color: #ffad96;
+}
+.message-box,
+.send-row,
+.draft-status {
+  grid-column: 1/-1;
+}
+.message-box small {
+  position: absolute;
+  right: 18px;
+  bottom: 8px;
+  color: #afc3ce;
+  font: 11px var(--font-mono);
+  pointer-events: none;
+}
+.send-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-top: 6px;
+}
+#contact button,
+.direct-email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 44px;
+  transition:
+    transform 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+#contact .draft {
+  min-height: 54px;
+  padding: 0 30px;
+  border-radius: 18px;
+  color: #101708;
+  background: linear-gradient(160deg, #daff78, var(--color-lime) 60%, #aadb2d);
+  box-shadow:
+    inset 1px 2px 2px #ffffffa3,
+    inset -1px -3px 3px #54740059,
+    0 6px 14px #06110d88,
+    0 0 26px #c6ff3d30;
+  font-weight: 700;
+}
+#contact .draft:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px #c6ff3d50;
+}
+#contact button:active {
+  transform: scale(0.97);
+}
+.copy-note {
+  position: absolute;
+  right: 0;
+  font-size: 13px;
+  color: #dae5ea;
+}
+.message-form .draft-status {
+  margin: auto;
+  text-align: center;
+  font-size: 14px;
+  color: #d5f7aa;
+}
+.draft-status:empty {
+  display: none;
+}
+.direct-email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 14px auto 0;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+}
+@media (max-width: 720px) {
+  .message-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 17px;
+    border-radius: 21px;
+    backdrop-filter: none;
+  }
+  .send-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .copy-note {
+    position: static;
+  }
+  .contact-shell {
+    width: 92%;
+  }
+  #contact h2 {
+    font-size: clamp(32px, 8vw, 43px);
+  }
+  #contact {
+    padding-bottom: 22px;
+  }
+  .message-form textarea {
+    min-height: 82px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .message-form {
+    background: #21303b;
+    backdrop-filter: none;
+  }
+}
