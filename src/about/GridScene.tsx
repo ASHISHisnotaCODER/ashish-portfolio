@@ -10,33 +10,38 @@ function Network({ active, hover }: { active: number; hover: number }) {
   const { invalidate, gl, camera } = useThree();
   useEffect(() => {
     const board = gl.domElement.closest(".network-map") as HTMLElement;
-    function follow(e?: Event) {
+    const targets = [camera.position, ...root.children.map((m) => m.rotation)];
+    let frame = 0;
+    let pointerX: number | undefined;
+    let motion: gsap.core.Tween | undefined;
+    function follow(e: Event) {
+      pointerX = e instanceof PointerEvent && e.type === "pointermove"
+        ? e.clientX : undefined;
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    function update() {
+      frame = 0;
       const rect = board.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > innerHeight) return;
+      if (rect.bottom < 0 || rect.top > innerHeight) {
+        motion?.kill();
+        return;
+      }
       const dx =
-        e instanceof PointerEvent && e.type === "pointermove"
-          ? (e.clientX - rect.left) / rect.width - 0.5
+        pointerX !== undefined
+          ? (pointerX - rect.left) / rect.width - 0.5
           : 0;
       const dy =
         (rect.top + rect.height * 0.5 - innerHeight * 0.5) / innerHeight;
-      gsap.to(camera.position, {
-        y: dy * 12,
-        x: dx * 12,
+      // All targets share the same easing and need only one render per update.
+      motion?.kill();
+      motion = gsap.to(targets, {
+        x: (i: number) => i === 0 ? dx * 12 : 0.48 + dy * 0.12,
+        y: (i: number) => i === 0 ? dy * 12 : -0.6 + dx * (i - 1 === hover ? 0.84 : 0.22),
         duration: 0.52,
-        overwrite: true,
         onUpdate: invalidate,
       });
-      root.children.forEach((m, i) =>
-        gsap.to(m.rotation, {
-          x: 0.48 + dy * 0.12,
-          y: -0.6 + dx * (i === hover ? 0.84 : 0.22),
-          duration: 0.52,
-          overwrite: true,
-          onUpdate: invalidate,
-        }),
-      );
     }
-    follow();
+    update();
     board.addEventListener("pointermove", follow);
     board.addEventListener("pointerleave", follow);
     window.addEventListener("scroll", follow);
@@ -44,8 +49,8 @@ function Network({ active, hover }: { active: number; hover: number }) {
       board.removeEventListener("pointermove", follow);
       board.removeEventListener("pointerleave", follow);
       window.removeEventListener("scroll", follow);
-      gsap.killTweensOf(camera.position);
-      root.children.forEach((m) => gsap.killTweensOf(m.rotation));
+      cancelAnimationFrame(frame);
+      motion?.kill();
     };
   }, [root, hover, camera, gl, invalidate]);
   useEffect(() => {

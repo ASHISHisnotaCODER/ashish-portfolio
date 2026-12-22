@@ -3,15 +3,26 @@ export function Circuit() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = ref.current!;
+    const visible = matchMedia("(min-width: 761px) and (prefers-reduced-motion: no-preference)");
+    let frame = 0;
+    let previous = -1;
+    function schedule() {
+      if (!frame && visible.matches && (previous !== 1 || scrollY < innerHeight))
+        frame = requestAnimationFrame(update);
+    }
     function update() {
-      node.style.setProperty(
-        "--scroll",
-        String(Math.min(scrollY / innerHeight, 1)),
-      );
+      frame = 0;
+      previous = Math.min(scrollY / innerHeight, 1);
+      node.style.setProperty("--scroll", String(previous));
     }
     update();
-    window.addEventListener("scroll", update);
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("scroll", schedule, { passive: true });
+    visible.addEventListener("change", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      visible.removeEventListener("change", schedule);
+    };
   }, []);
   return (
     <div aria-hidden="true" className="circuit" ref={ref}>

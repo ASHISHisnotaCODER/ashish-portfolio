@@ -52,7 +52,8 @@ async function animate(
       engine.canvas.addEventListener("webglcontextlost", fail, { once: true });
     }
     const r = engine;
-    if (r.canvas.parentNode !== el) {
+    const attached = r.canvas.parentNode === el;
+    if (!attached) {
       r.resize(
         Math.ceil(el.clientHeight * Math.min(1.6, window.devicePixelRatio)),
       );
@@ -72,7 +73,9 @@ async function animate(
       if (t < 1) frame = requestAnimationFrame(tick);
       else if (spin) release();
     }
-    tick(start);
+    // An attached preview already displays the starting pose.
+    if (attached) frame = requestAnimationFrame(tick);
+    else tick(start);
   } catch {
     fail();
   }
