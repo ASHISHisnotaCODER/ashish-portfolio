@@ -8,7 +8,7 @@
   location: "Kolkata, West Bengal",
   role: "Electrical Engineering Student",
   intro:
-    "Final-year B.Tech Electrical Engineering student at NSEC, Kolkata. I work with embedded systems, Python and machine learning.",
+    "Final-year B.Tech Electrical Engineering student at NSEC, Kolkata, West Bengal. I work with embedded systems, Python and machine learning.",
   story:
     "Can a room tell you when it’s empty? In my occupancy project, I explored how light, temperature, humidity and CO₂ can help answer that question. That connection between physical measurements and software is what interests me about electrical engineering.",
   ncc: "NCC Air Wing Cadet",
