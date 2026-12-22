@@ -41,8 +41,10 @@ export function FeedbackSettings() {
   const [sound, setSound] = useState(() => preference("ashish.sound"));
   const [haptic, setHaptic] = useState(() => preference("ashish.vibration"));
   const audio = useRef<AudioContext | null>(null);
-  const supportsSound = typeof window.AudioContext === "function";
-  const supportsVibration = typeof navigator.vibrate === "function";
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const supportsSound = mounted && typeof window.AudioContext === "function";
+  const supportsVibration = mounted && typeof navigator.vibrate === "function";
   useEffect(
     () => () => {
       void audio.current?.close();

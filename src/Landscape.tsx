@@ -2,10 +2,12 @@ import {
   Component,
   lazy,
   Suspense,
+  useCallback,
   useEffect,
   useState,
   type ReactNode,
 } from "react";
+import { useNear } from "./useNear";
 const Scene = lazy(() => import("./about/GridScene"));
 class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -24,6 +26,8 @@ export function Landscape({
   hover: number;
 }) {
   const [show, setShow] = useState(false);
+  const [landscape, near] = useNear<HTMLDivElement>(220);
+  const fail = useCallback(() => setShow(false), []);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const nav = navigator as Navigator & {
@@ -60,12 +64,12 @@ export function Landscape({
     };
   }, []);
   return (
-    <div id="landscape" aria-hidden="true">
-      <img loading="lazy" decoding="async" alt="" src="/network.webp" />
+    <div id="landscape" ref={landscape} aria-hidden="true">
+      <img loading="lazy" decoding="async" alt="" src={near ? "/network.webp" : undefined} />
       {show && (
         <Boundary>
           <Suspense fallback={null}>
-            <Scene active={active} hover={hover} fail={() => setShow(false)} />
+            <Scene active={active} hover={hover} fail={fail} />
           </Suspense>
         </Boundary>
       )}

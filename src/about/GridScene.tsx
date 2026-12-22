@@ -1,5 +1,5 @@
-import { Canvas, useThree } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
+import { createRoot, useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Mesh, OrthographicCamera } from "three";
 import { gsap } from "gsap";
 import { assembly, lighting } from "./stations";
@@ -7,7 +7,15 @@ import { assembly, lighting } from "./stations";
 function Network({ active, hover }: { active: number; hover: number }) {
   const root = useMemo(assembly, []),
     lights = useMemo(lighting, []);
-  const { invalidate, gl, camera } = useThree();
+  const { invalidate, gl, camera, setSize } = useThree();
+  useEffect(() => {
+    const resize = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      setSize(width, height);
+    });
+    resize.observe(gl.domElement.parentElement!);
+    return () => resize.disconnect();
+  }, [gl, setSize]);
   useEffect(() => {
     const board = gl.domElement.closest(".network-map") as HTMLElement;
     const targets = [camera.position, ...root.children.map((m) => m.rotation)];
@@ -107,17 +115,35 @@ export default function GridScene({
     c.position.z = 1000;
     return Object.assign(c, { manual: true });
   }, []);
-  return (
-    <Canvas
-      camera={camera}
-      frameloop="demand"
-      dpr={[1, 1.6]}
-      gl={{ antialias: true, alpha: true }}
-      onCreated={({ gl }) =>
-        gl.domElement.addEventListener("webglcontextlost", fail, { once: true })
-      }
-    >
-      <Network active={active} hover={hover} />
-    </Canvas>
-  );
+  // The scene only renders prebuilt primitives. A custom root avoids registering
+  // the entire Three.js catalogue and keeps the same on-demand renderer.
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [root, setRoot] = useState<ReturnType<typeof createRoot<HTMLCanvasElement>>>();
+  useEffect(() => {
+    const node = canvas.current!;
+    const parent = node.parentElement!;
+    const scene = createRoot(node);
+    let disposed = false;
+    node.addEventListener("webglcontextlost", fail, { once: true });
+    scene.configure({
+      camera,
+      frameloop: "demand",
+      dpr: [1, 1.6],
+      gl: { antialias: true, alpha: true },
+      size: parent.getBoundingClientRect(),
+    }).then(() => {
+      if (!disposed) setRoot(scene);
+    }).catch(() => {
+      if (!disposed) fail();
+    });
+    return () => {
+      disposed = true;
+      node.removeEventListener("webglcontextlost", fail);
+      scene.unmount();
+    };
+  }, [camera, fail]);
+  useEffect(() => {
+    root?.render(<Network active={active} hover={hover} />);
+  }, [root, active, hover]);
+  return <canvas ref={canvas} style={{ display: "block", width: "100%", height: "100%" }} />;
 }

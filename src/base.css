@@ -101,6 +101,51 @@ button,
 summary {
   cursor: pointer;
 }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  body {
+    cursor: url("/cursor.svg") 2 2, auto;
+  }
+  #root :is(a[href], button:enabled, summary, [role="button"]) {
+    cursor: url("/cursor-link.svg") 9 9, pointer;
+  }
+  :is(input, textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+}
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 999;
+}
+.cursor-glow > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(#eeffac 2%, #c6ff3d85 12%, #c6ff3d29 42%, transparent 70%);
+}
+.cursor-glow i:nth-child(2) {
+  width: 24px;
+  height: 24px;
+  margin: -12px;
+}
+.cursor-glow i:nth-child(3) {
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  background: radial-gradient(#83f6e2b0, transparent 70%);
+}
+.cursor-glow span {
+  background: transparent;
+  border: 2px solid var(--color-lime);
+  box-shadow: 0 0 8px #091119a8, inset 0 0 8px #c6ff3d7a;
+}
 a:hover {
   color: var(--color-lime);
 }

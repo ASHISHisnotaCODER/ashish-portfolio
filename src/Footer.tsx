@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -14,9 +14,10 @@ import { Skyline } from "./Skyline";
 import "./footer.css";
 
 function useShuffle<T>(items: readonly T[]) {
-  const [index, select] = useState(() =>
-    Math.floor(Math.random() * items.length),
-  );
+  const [index, select] = useState(0);
+  useEffect(() => {
+    select(Math.floor(Math.random() * items.length));
+  }, [items.length]);
   const next = () => {
     const offset = 1 + Math.floor(Math.random() * (items.length - 1));
     select((i) => (i + offset) % items.length);

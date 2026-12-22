@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#16334f"/><stop offset=".16" stop-color="#648eb5"/>
+      <stop offset=".34" stop-color="#163652"/><stop offset=".73" stop-color="#091d38"/>
+      <stop offset=".94" stop-color="#416582"/><stop offset="1" stop-color="#0b203b"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".52" y2="1">
+      <stop stop-color="#649fcc"/><stop offset=".22" stop-color="#f1fcff"/>
+      <stop offset=".49" stop-color="#7ab6ec"/><stop offset=".66" stop-color="#39608b"/>
+      <stop offset=".9" stop-color="#bedffe"/><stop offset="1" stop-color="#547aa1"/>
+    </linearGradient>
+    <radialGradient id="enamel" cx=".33" cy=".15" r=".88">
+      <stop stop-color="#296cac"/><stop offset=".52" stop-color="#103d78"/>
+      <stop offset="1" stop-color="#061733"/>
+    </radialGradient>
+    <linearGradient id="tower" x2=".3" y2="1">
+      <stop stop-color="white"/><stop offset=".48" stop-color="#c1eaff"/>
+      <stop offset="1" stop-color="#6cbefb"/>
+    </linearGradient>
+    <path id="pylon" d="M47 71 57 48 60 29 64 18 68 29 71 48 81 71M59 34 69 34 44 34 60 28H68L84 34H69M57 48H36L58 41H70L92 48H71M58 35 70 47M70 35 58 47M57 48 75 60H53L71 48M53 60 81 71M75 60 47 71"/>
+    <g id="wires" fill="none" stroke-linecap="round">
+      <path d="M44 35V39M36 49V53" stroke="#d4f6ff" stroke-width="3"/>
+      <path d="M44 39Q26 44 15 40M36 53Q23 59 12 56" stroke="#a4daff" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <ellipse cx="64" cy="57" rx="61" ry="50" fill="url(#edge)"/>
+  <ellipse cx="64" cy="52" rx="61" ry="50" fill="url(#metal)"/>
+  <ellipse cx="64" cy="52" rx="56.5" ry="45.5" fill="url(#enamel)" stroke="#091d43" stroke-width="2"/>
+  <ellipse cx="64" cy="52" rx="52" ry="41" fill="none" stroke="#9adbff" stroke-opacity=".46"/>
+  <path d="M17 34A52 41 0 0 1 43 14M85 14A52 41 0 0 1 111 34" fill="none" stroke="#c6ff3d" stroke-width="2.5" stroke-linecap="round"/>
+  <use href="#wires"/><use href="#wires" transform="translate(128 0) scale(-1 1)"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#pylon" stroke="#04142e" stroke-width="4" y="2"/>
+    <use href="#pylon" stroke="url(#tower)" stroke-width="2.6"/>
+  </g>
+  <path d="M30 73H98L94 88H34Z" fill="#061734" stroke="#406c98"/>
+  <text x="64" y="85" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" letter-spacing=".8" fill="#edfaff">WBSEDCL</text>
+</svg>
