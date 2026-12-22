@@ -24,9 +24,20 @@
   availability: "Seeking internships in Kolkata",
   outstanding: {
     certificates: "TODO",
-    experience: "TODO",
   },
 };
+export const internship = {
+  role: "Electrical Engineering Intern",
+  company: "West Bengal State Electricity Distribution Company Limited (WBSEDCL)",
+  location: "Kolkata, West Bengal, India · On-site",
+  period: "December 2026 – present",
+  activities: [
+    "I study how 33/11 kV substations operate and how feeders distribute power.",
+    "I interpret substation single-line diagrams and electrical equipment ratings.",
+    "I’m learning how protective relays and vacuum circuit breakers respond to faults.",
+    "I study transformer protection, equipment maintenance and electrical safety procedures.",
+  ],
+} as const;
 export const skills = [
   ["Embedded", "Embedded systems", "Area of study"],
   [

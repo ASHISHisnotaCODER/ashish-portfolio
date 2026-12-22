@@ -1,7 +1,7 @@
 import { Footer } from "./Footer";
 import { useState } from "react";
 import { Current } from "./Current";
-import { Education, Skills } from "./Academics";
+import { Education, Internship, Skills } from "./Academics";
 import { Preview } from "./miniatures/Preview";
 import { Hero } from "./Masthead";
 import { Header } from "./Navigation";
@@ -105,6 +105,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Education />
+        <Internship />
         <InternshipFocus />
         <Contact />
       </main>

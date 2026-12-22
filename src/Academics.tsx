@@ -1,7 +1,7 @@
 import { type CSSProperties, useState } from "react";
 import { Preview } from "./miniatures/Preview";
 import { categories, education, cadet } from "./data/academics";
-import { profile } from "./data/content";
+import { internship, profile } from "./data/content";
 import "./academics.css";
 
 export function Skills() {
@@ -95,5 +95,30 @@ export function Education() {
         <p className="mt-2">{cadet.training}</p>
       </section>
     </div>
+  );
+}
+
+export function Internship() {
+  return (
+    <section
+      id="internship"
+      className="wrap block-section formation"
+      aria-labelledby="internship-title"
+    >
+      <div className="pr-[var(--gutter)]">
+        <div className="label">{internship.period}</div>
+        <h2 id="internship-title">Internship experience.</h2>
+        <h3>{internship.role}</h3>
+        <p>{internship.company}</p>
+        <p className="mt-2">{internship.location}</p>
+      </div>
+      <ul className="list-disc self-center space-y-3 pl-5 marker:text-lime">
+        {internship.activities.map((activity) => (
+          <li key={activity}>
+            <p>{activity}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
