@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { profile, stations } from "../data/content";
 import { Landscape } from "../Landscape";
+import { useNear } from "../useNear";
 import "./about.css";
 
 const paths = [
@@ -22,6 +23,7 @@ const paths = [
 ];
 const icons = [GraduationCap, Cpu, Plane, Sun];
 export function About() {
+  const [person, near] = useNear<HTMLDivElement>();
   const [active, select] = useState(0),
     [hover, highlight] = useState(-1);
   const current = stations[active],
@@ -122,8 +124,8 @@ export function About() {
           </div>
         </div>
         <div className="inspector">
-          <div className="person">
-            <img loading="lazy" src="/ashish.png" alt="" />
+          <div className="person" ref={person}>
+            <img loading="lazy" decoding="async" src={near ? "/ashish.png" : undefined} alt="" />
             <div>
               <strong>{profile.name}</strong>
               <small>{profile.role}</small>

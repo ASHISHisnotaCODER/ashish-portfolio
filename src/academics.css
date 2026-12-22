@@ -254,6 +254,35 @@
 .mark small {
   font-size: 11px;
 }
+.internship-employer {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 22px);
+}
+.internship-employer img {
+  flex: none;
+  width: clamp(84px, 8vw, 118px);
+  filter: drop-shadow(0 7px 6px #02081080);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .internship-employer img {
+    transition: transform 360ms ease-out, filter 360ms ease-out;
+  }
+  .internship-employer img:hover {
+    transform: perspective(380px) translateY(-3px) rotateY(-15deg) rotateX(7deg);
+    filter: drop-shadow(0 5px 10px #8cddf852);
+  }
+}
+@media (max-width: 540px) {
+  .internship-employer {
+    display: block;
+  }
+  .internship-employer img {
+    float: right;
+    width: 72px;
+    margin: 0 0 6px 12px;
+  }
+}
 .formation #experience {
   border-top: var(--edge);
   padding-top: 30px;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Rotate3D } from "lucide-react";
 import type { Key, renderer } from "./render";
+import { useNear } from "../useNear";
 import "./preview.css";
 
 type Engine = ReturnType<typeof renderer>;
@@ -52,7 +53,8 @@ async function animate(
       engine.canvas.addEventListener("webglcontextlost", fail, { once: true });
     }
     const r = engine;
-    if (r.canvas.parentNode !== el) {
+    const attached = r.canvas.parentNode === el;
+    if (!attached) {
       r.resize(
         Math.ceil(el.clientHeight * Math.min(1.6, window.devicePixelRatio)),
       );
@@ -72,7 +74,9 @@ async function animate(
       if (t < 1) frame = requestAnimationFrame(tick);
       else if (spin) release();
     }
-    tick(start);
+    // An attached preview already displays the starting pose.
+    if (attached) frame = requestAnimationFrame(tick);
+    else tick(start);
   } catch {
     fail();
   }
@@ -87,8 +91,10 @@ export function Preview({
   index?: number;
   title: string;
 }) {
+  const [poster, near] = useNear<HTMLImageElement>();
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
+    if (!near) return;
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const nav = navigator as Navigator & {
       deviceMemory?: number;
@@ -113,11 +119,13 @@ export function Preview({
       window.removeEventListener("miniatures-unavailable", check);
       if (host?.dataset.model === id) release();
     };
-  }, [id]);
+  }, [id, near]);
   const content = (
     <>
       {index !== undefined && <span className="label">0{index + 1}</span>}
       <img
+        ref={poster}
+        decoding="async"
         loading="lazy"
         width="1024"
         height="640"
@@ -126,7 +134,7 @@ export function Preview({
             ? "An Air Wing cadet and the Indian flag beside a runway, with a high-wing aircraft flying overhead."
             : ""
         }
-        src={"/miniatures/" + id + ".webp"}
+        src={near ? "/miniatures/" + id + ".webp" : undefined}
       />
     </>
   );

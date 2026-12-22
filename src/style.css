@@ -388,19 +388,121 @@ details[open] svg {
   border-color: var(--color-lime);
   box-shadow: 0 0 14px #c6ff3d22;
 }
-@media (min-width: 1280px) {
-  .project-grid article {
-    grid-column: span 2;
+.project-heading,
+.project-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.project-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 16px 0 18px;
+}
+.project-heading h2 {
+  margin: 0;
+}
+.project-controls {
+  margin-left: auto;
+  font: 500 14px var(--font-mono);
+  color: #c1ced7;
+}
+.project-controls b {
+  color: var(--color-lime);
+}
+.project-controls button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: var(--edge);
+  border-radius: 50%;
+  background: var(--key);
+  box-shadow: var(--lift);
+  color: white;
+  transition: transform 180ms ease-out, color 180ms, border-color 180ms;
+}
+.project-controls button:enabled:is(:hover, :focus-visible) {
+  color: var(--color-lime);
+  border-color: var(--lime-edge);
+  transform: translateY(-2px);
+}
+.project-controls button:enabled:active {
+  transform: scale(.94);
+}
+.project-controls button:disabled {
+  cursor: default;
+  opacity: .45;
+  box-shadow: var(--inset);
+}
+.project-stage {
+  position: relative;
+}
+.project-sides {
+  display: none;
+}
+@media (min-width: 768px) and (any-pointer: fine) {
+  .project-sides {
+    display: flex;
+    position: absolute;
+    inset: 0 max(-66px, calc(6px - 6vw)) 14px;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 1;
   }
-  .project-grid article:nth-child(4) {
-    grid-column: 2 / span 2;
+  .project-sides button {
+    width: clamp(36px, 4.6vw, 46px);
+    height: auto;
+    aspect-ratio: 1;
+    pointer-events: auto;
+    color: var(--color-lime);
   }
 }
-@media (min-width: 768px) and (max-width: 1279px) {
-  .project-grid article:last-child {
-    grid-column: 1/-1;
-    width: calc(50% - 10px);
-    justify-self: center;
+.project-grid {
+  --visible-cards: 1;
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--color-lime) #091119;
+  scrollbar-width: thin;
+  padding: 16px 0 30px;
+}
+.project-grid article {
+  flex: 0 0 calc((100% + 28px) / var(--visible-cards) - 28px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .project-grid {
+    --visible-cards: 2;
+  }
+}
+@media (min-width: 1280px) {
+  .project-grid {
+    --visible-cards: 3;
+  }
+}
+@media (prefers-reduced-transparency: no-preference) {
+  .project-grid article {
+    backdrop-filter: blur(5px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #projects[data-paused="false"] .project-grid {
+    scroll-behavior: smooth;
+  }
+  @supports (animation-timeline: view(inline)) {
+    #projects[data-paused="false"] .project-grid article {
+      animation: project-arrive linear both;
+      animation-timeline: view(inline);
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes project-arrive {
+      from { opacity: .55; scale: .96; }
+      to { opacity: 1; scale: 1; }
+    }
   }
 }
 @media (min-width: 768px) {

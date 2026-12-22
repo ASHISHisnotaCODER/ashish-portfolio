@@ -77,23 +77,30 @@ export function Header({
   useEffect(() => {
     const items = sections.map((s) => document.getElementById(s.id)!);
     const academics = document.getElementById("education")!;
+    let frame = 0;
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(sync);
+    }
     function sync() {
+      frame = 0;
       const y = Math.max(0, window.scrollY);
       const atBottom =
         y + innerHeight >= document.documentElement.scrollHeight - 2;
-      const current = items
-        .filter((el) => {
-          const top = el.getBoundingClientRect().top;
-          if (top > innerHeight * 0.35) return false;
-          // Both columns share a scroll position on desktop.
-          return (
-            el.id !== "experience" ||
-            location.hash === "#experience" ||
-            Math.abs(top - academics.getBoundingClientRect().top) > 1
-          );
-        })
-        .pop();
-      setActive(atBottom ? "contact" : (current?.id ?? "home"));
+      let current = atBottom ? "contact" : "home";
+      for (let i = items.length - 1; i > 0 && !atBottom; i--) {
+        const el = items[i];
+        const top = el.getBoundingClientRect().top;
+        if (top > innerHeight * 0.35) continue;
+        // Both columns share a scroll position on desktop.
+        if (
+          el.id === "experience" &&
+          location.hash !== "#experience" &&
+          Math.abs(top - academics.getBoundingClientRect().top) <= 1
+        ) continue;
+        current = el.id;
+        break;
+      }
+      setActive(current);
       setScrolled(y > 4);
       const hero = items[0].getBoundingClientRect();
       const halfway = hero.top + hero.height / 2 <= 0;
@@ -107,14 +114,15 @@ export function Header({
       if (!header.current?.contains(e.target as Node)) setOpen(false);
     }
     sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    window.addEventListener("hashchange", sync);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
     document.addEventListener("pointerdown", outside);
     return () => {
-      window.removeEventListener("scroll", sync);
-      window.removeEventListener("resize", sync);
-      window.removeEventListener("hashchange", sync);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
       document.removeEventListener("pointerdown", outside);
     };
   }, []);
