@@ -74,7 +74,7 @@ export const education = [
       " · Final year. My studies include circuit analysis, power systems, control systems and electrical machines.",
     score: "7.4",
     unit: "GPA",
-    caption: "As of May 2026",
+    caption: "As of Dec 2026",
   },
   {
     period: "2020–2022",
